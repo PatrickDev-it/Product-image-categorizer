@@ -1,6 +1,6 @@
 # Image Classification System for E-Commerce & Web UI Detection
 
-🚀 **Enterprise-grade CNN architecture** optimized for real-world scenarios with limited training data.
+🚀 **CNN architecture** optimized for real-world scenarios with limited training data.
 
 Two specialized deep learning models for:
 
