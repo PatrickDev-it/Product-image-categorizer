@@ -1,0 +1,101 @@
+version: '3.8'
+
+services:
+      # ===== Training Service Categories =====
+      train-categories:
+            build:
+                  context: .
+                  dockerfile: Dockerfile
+            container_name: img-classifier-categories-train
+            env_file: .env
+            volumes:
+                  - ./data/categories:/app/data/categories
+                  - ./models_saved/categories:/app/models_saved/categories
+                  - ./logs:/app/logs
+            environment:
+                  - CATEGORIES_EPOCHS=100
+                  - TF_CPP_MIN_LOG_LEVEL=2
+            command: python scripts/train_categories.py
+            networks:
+                  - ml-network
+            # GPU support (decommentare se NVIDIA Docker è disponibile)
+            # deploy:
+            #   resources:
+            #     reservations:
+            #       devices:
+            #         - driver: nvidia
+            #           count: 1
+            #           capabilities: [gpu]
+
+      # ===== Training Service Components =====
+      train-components:
+            build:
+                  context: .
+                  dockerfile: Dockerfile
+            container_name: img-classifier-components-train
+            env_file: .env
+            volumes:
+                  - ./data/components:/app/data/components
+                  - ./models_saved/components:/app/models_saved/components
+                  - ./logs:/app/logs
+            environment:
+                  - COMPONENTS_EPOCHS=100
+                  - TF_CPP_MIN_LOG_LEVEL=2
+            command: python scripts/train_components.py
+            networks:
+                  - ml-network
+            # GPU support
+            # deploy:
+            #   resources:
+            #     reservations:
+            #       devices:
+            #         - driver: nvidia
+            #           count: 1
+            #           capabilities: [gpu]
+
+      # ===== TensorFlow Serving (opzionale) =====
+      tf-serving-categories:
+            image: tensorflow/serving:latest-gpu
+            container_name: img-classifier-tf-serving-cat
+            ports:
+                  - '8501:8501'
+                  - '8500:8500'
+            volumes:
+                  - ./models_saved/categories:/models/categories
+            environment:
+                  - MODEL_NAME=categories
+                  - MODEL_PATH=/models/categories
+            networks:
+                  - ml-network
+            depends_on:
+                  - train-categories
+            profiles:
+                  - serving # Run with: docker-compose --profile serving up
+
+      tf-serving-components:
+            image: tensorflow/serving:latest-gpu
+            container_name: img-classifier-tf-serving-comp
+            ports:
+                  - '8502:8501'
+                  - '8503:8500'
+            volumes:
+                  - ./models_saved/components:/models/components
+            environment:
+                  - MODEL_NAME=components
+                  - MODEL_PATH=/models/components
+            networks:
+                  - ml-network
+            depends_on:
+                  - train-components
+            profiles:
+                  - serving
+
+networks:
+      ml-network:
+            driver: bridge
+
+volumes:
+      data-categories:
+      data-components:
+      models-categories:
+      models-components:

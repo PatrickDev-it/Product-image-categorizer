@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Project specific
+logs/
+models_saved/*
+!models_saved/.gitkeep
+data/categories/train/*
+!data/categories/train/.gitkeep
+data/categories/validation/*
+!data/categories/validation/.gitkeep
+data/components/train/*
+!data/components/train/.gitkeep
+data/components/validation/*
+!data/components/validation/.gitkeep
+
+# TensorFlow
+.tensorflow/
+*.pb
+saved_model/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# OS
+Thumbs.db
+.DS_Store
